@@ -1,11 +1,11 @@
-FROM python:3.14
+FROM python:3.11
 
 WORKDIR /app
 
-COPY hello.py /app/
+COPY requirements.txt .
 
-RUN pip install --no-cache-dir flask==3.0.0
+RUN pip install -r requirements.txt 
 
-EXPOSE 5000
+COPY . .
 
 CMD ["python", "hello.py"]
